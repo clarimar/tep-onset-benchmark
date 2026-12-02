@@ -19,8 +19,8 @@
 \captionsetup{font=small,labelfont=bf}
 
 
-\title{\Large\textbf{A Labeling Artifact Bounds Reported Accuracy on the\\
-Tennessee Eastman Benchmark}}
+\title{\Large\textbf{A Systematic Error in the Reference Labels Bounds\\
+Measured Performance on the Tennessee Eastman Benchmark}}
 
 \author{
 Alexandre Coelho\textsuperscript{a},\;
@@ -41,31 +41,32 @@ and Arts,\\
 \maketitle
 
 \begin{abstract}
-Each fault in the Tennessee Eastman Process (TEP) benchmark is injected 160
-samples into every 960-sample test run, so observations preceding injection
-carry a fault label while describing nominal operation. We show that this
-convention caps the recall of every fault class at $800/960=0.8333$, and that
-the cap binds: faults 6 and 7 attain 0.8333 and 0.8332, the ceiling itself.
-Rescoring a frozen gradient-boosting model over the post-onset segment of the
-complete official test partition, 10.08 million observations and no refitting,
-raises macro-F1 from 0.7200 to 0.8054 and reverses an apparent
-validation-to-test generalization gap of $+0.0483$ to $-0.0125$. Across seven
-classifiers spanning a single decision tree, four ensembles and two linear
-baselines, the relative accuracy gain lies between 0.142 and 0.150 against a
-structural bound of 0.1587, so the effect belongs to the labeling convention
-rather than to any estimator; for comparison, quadrupling the training data
-gains 0.0086. Three published studies on the same simulator adopt three
-different conventions, and we trace the divergence to the transition from
-binary detection, where the false-alarm rate is defined over the pre-onset
-segment, to multiclass diagnosis, where the distinction disappears. These
-results rest on a leakage-controlled benchmark of six classical classifiers
-partitioned by complete simulation runs, and they bound what any
-observation-level method evaluated on this benchmark can report.
+Performance figures reported for data-driven classifiers are measurements, and
+like any measurement they inherit the errors of the reference against which
+they are taken. We examine the reference labels of the Tennessee Eastman
+Process (TEP) benchmark, which underpins a large part of the process-monitoring
+literature. Each fault is injected 160 samples into every 960-sample test run,
+so observations preceding injection carry a fault label while describing
+nominal operation: the reference contains a known systematic error over 16.7\%
+of every faulty run. We derive the resulting bias in closed form. Recall is
+capped at $800/960=0.8333$ for every fault class, and the cap binds, faults 6
+and 7 attaining 0.8333 and 0.8332; the relative bias in accuracy is bounded by
+0.1587. Rescoring a frozen gradient-boosting model over the post-onset segment
+of the complete official test partition, 10.08 million observations and no
+refitting, raises macro-F1 from 0.7200 to 0.8054 and reverses an apparent
+validation-to-test generalization gap of $+0.0483$ to $-0.0125$, which is
+therefore an artifact of the differing error fraction between partitions, 4.0\%
+against 16.7\%. Across seven estimators spanning a single decision tree, four
+ensembles and two linear baselines, the measured gain lies between 0.142 and
+0.150 against the bound of 0.1587: the effect is a property of the reference,
+not of the estimator. For scale, quadrupling the training data gains 0.0086.
+Three published studies adopt three incompatible conventions, so figures taken
+against this reference are not comparable unless the convention is stated.
 \end{abstract}
 
-\noindent\textbf{Keywords:} Tennessee Eastman Process; fault diagnosis;
-fault-onset labeling; machine learning; process monitoring; reproducible
-benchmark.
+\noindent\textbf{Keywords:} performance measurement; systematic error;
+reference labels; Tennessee Eastman Process; benchmark evaluation; process
+monitoring.
 
 \section{Introduction}
 
@@ -116,33 +117,39 @@ of six classical supervised classifiers: logistic regression, decision tree,
 random forest, histogram-based gradient boosting, linear SVM, and XGBoost. The study asks five questions:
 
 \begin{enumerate}
+  \item How much of the reported error is attributable to the fault-onset
+  labeling convention rather than to the classifier?
   \item Which classical model provides the strongest macro-averaged diagnostic
   performance under repeated validation?
   \item Does the selected model maintain its performance on a complete,
   independent official test partition?
   \item Which operating conditions account for the remaining diagnostic errors?
-  \item How much of the reported error is attributable to the fault-onset
-  labeling convention rather than to the classifier?
   \item Which model offers the best compromise between diagnostic performance
   and computational cost?
 \end{enumerate}
 
-The main contribution is an auditable protocol that separates model selection
-from final testing, preserves complete simulation runs, quantifies variability
-over five seeds, reports confidence intervals, and examines precision, recall,
-F1, and confusion patterns for all 21 classes. Rather than presenting a single
-headline score, the analysis identifies a compact ambiguity group that defines
-the practical limit of the selected classifier.
+This study reports a systematic error in the reference labels distributed with
+the expanded TEP dataset, and quantifies the bias it imposes on any performance
+figure measured against them. Each fault is injected after a fixed warm-up
+interval, so a fraction of every faulty run describes nominal operation while
+carrying the fault label. That fraction is a property of the dataset, not of an
+experiment: 4.0\% of each development run and 16.7\% of each official test run.
+We derive the bias in closed form, verify that the derived recall ceiling is
+attained in practice, and show that the magnitude is invariant across seven
+estimators drawn from three model families.
 
-A second contribution is methodological and, in our view, of wider consequence
-for the TEP literature. The expanded dataset injects each fault after a fixed
-warm-up interval, so a fraction of every faulty run is nominally normal yet
-carries the fault label. This fraction differs between development runs (4\%)
-and official test runs (16.7\%). We quantify how much of the reported error and
-of the apparent generalization gap is produced by this convention alone, and we
-report every headline metric under both the literal labeling and a post-onset
-labeling. To our knowledge this decomposition is not routinely reported, which
-may account for part of the dispersion among published TEP results.
+The leakage-controlled benchmark reported here is the instrument of that
+measurement rather than its object. It supplies a frozen model whose score can
+be recomputed under two labeling conventions without refitting, so the two
+figures differ in the reference alone and in nothing else; a family of
+estimators over which invariance can be tested; and a protocol --- run-level
+partitioning, train-only standardization, tuning isolated from the test
+partition, five-seed repetition, a single frozen evaluation --- strict enough
+that the residual error cannot be attributed to leakage. The protocol and the
+21-class results are reported in full, including precision, recall, F1 and
+confusion structure for every class and the compact ambiguity group that
+defines the practical limit of the selected classifier. They are of independent
+interest for comparison with the TEP literature, but they are not the claim.
 
 \section{Related Work}
 
@@ -1087,6 +1094,39 @@ supports a distinction between \emph{benchmark discrimination} and
 classifier for most faults, but additional safeguards are necessary before it
 could support autonomous decisions.
 
+\subsection{The reference labels as a measurement standard}
+\label{sec:standard}
+
+A reported accuracy is not a property of a classifier alone. It is the outcome
+of a comparison between the classifier's output and a reference, and it
+therefore carries whatever error the reference carries. The labels distributed
+with the expanded TEP dataset are that reference, and over the pre-onset
+segment of every faulty run they disagree with the plant state they are taken
+to describe.
+
+What makes this tractable is that the disagreement is not noise. It is a
+deterministic offset of documented extent, fixed by the simulation protocol at
+20 samples of each 500-sample development run and 160 of each 960-sample test
+run. Its extent is known before any model is fitted, which is why the induced
+bias admits the closed-form bounds of Sections~\ref{sec:onset}
+and~\ref{sec:generality} rather than an uncertainty interval estimated after
+the fact. It is also why the correction is exact: the biased figure and the
+corrected one are computed from the same frozen predictions, and the difference
+between them is attributable to the reference and to nothing else.
+
+This is what separates the present result from an observation about data
+quality. An imperfectly characterized reference would limit what can be
+concluded from the benchmark; a fully characterized one can be corrected, and
+the magnitude of the correction can be compared against the effects that
+studies on these data usually report. The comparison in
+Section~\ref{sec:generality} makes that point quantitatively: the correction
+exceeds, by an order of magnitude, the gain from quadrupling the training set.
+
+The limits of the claim should be equally plain. We do not perform an
+uncertainty analysis of the Tennessee Eastman simulator, and nothing here
+speaks to the fidelity of the simulated measurements, the noise model, or the
+realism of the disturbances. The object of study is the label, not the sensor.
+
 \subsection{Implications for method selection in industrial practice}
 \label{sec:practice}
 
@@ -1243,10 +1283,14 @@ output behaviour and did not include feature attribution or causal analysis.
 
 \section{Conclusion}
 
-This work presented a leakage-controlled benchmark of six classical classifiers
-for 21-class fault diagnosis in the Tennessee Eastman Process, using run-level
-splitting, train-only standardization, separate tuning and validation,
-five-seed repetition and a single frozen test evaluation.
+The reference labels distributed with the expanded Tennessee Eastman Process
+dataset contain a systematic error of known extent: 16.7\% of every official
+test run describes nominal operation while carrying a fault label. This work
+derived the bias that error imposes on any performance figure measured against
+those labels, and verified it on a leakage-controlled benchmark of six
+classical classifiers built for the purpose, using run-level splitting,
+train-only standardization, separate tuning and validation, five-seed
+repetition and a single frozen test evaluation.
 
 XGBoost ranked first in repeated validation ($0.7683\pm0.0017$) and produced a
 test macro-F1 of 0.7200, accuracy of 0.6754 and MCC of 0.6621 over 10.08

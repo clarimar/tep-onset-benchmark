@@ -1,0 +1,73 @@
+Dear Editor,
+
+We submit for your consideration the manuscript "A Systematic Error in the
+Reference Labels Bounds Measured Performance on the Tennessee Eastman
+Benchmark".
+
+A reported classification accuracy is a measurement. It is the outcome of a
+comparison between an algorithm's output and a reference, and it carries
+whatever error that reference carries. This manuscript characterises such an
+error in the reference labels of the Tennessee Eastman Process benchmark, which
+underpins a large part of the process-monitoring literature, derives the bias it
+imposes on measured performance in closed form, and verifies that the bias is a
+property of the reference rather than of the algorithm under test.
+
+Each fault in the expanded dataset is injected after a fixed warm-up interval,
+so observations preceding injection carry a fault label while describing nominal
+operation. The affected fraction is fixed by the simulation protocol and known
+before any model is fitted: 4.0% of each 500-sample development run and 16.7% of
+each 960-sample test run. The reference therefore contains a deterministic
+offset of documented extent rather than noise, which is why the induced bias
+admits a closed-form bound instead of an uncertainty interval estimated after
+the fact.
+
+Three results follow. The recall of every fault class is capped at
+800/960 = 0.8333, and the cap binds: faults 6 and 7 attain 0.8333 and 0.8332,
+the ceiling itself. Rescoring a frozen gradient-boosting model over the
+post-onset segment of the complete official test partition, 10.08 million
+observations and no refitting, raises macro-F1 from 0.7200 to 0.8054, accuracy
+from 0.6754 to 0.7949 and the Matthews correlation coefficient from 0.6621 to
+0.7852; applying the same rescoring to the validation partition turns an
+apparent validation-to-test generalization gap of +0.0483 into -0.0125, so the
+gap measures the difference in error fraction between partitions and not a loss
+of generalization. Across seven estimators spanning a single decision tree, four
+ensembles and two linear baselines, the measured relative gain lies between
+0.142 and 0.150 against the derived bound of 0.1587. For scale, quadrupling the
+training data gains 0.0086 in post-onset macro-F1, an order of magnitude less
+than the correction.
+
+We believe the manuscript fits the scope of Measurement under procedures for
+evaluating the performance of algorithms. The object of study is a reference
+standard and the propagation of a characterised systematic error into a reported
+figure of merit. We state the limits of the claim explicitly in the discussion:
+we do not perform an uncertainty analysis of the simulator, and the manuscript
+says nothing about the fidelity of the simulated measurements, the noise model
+or the realism of the disturbances. The object of study is the label, not the
+sensor.
+
+The supporting benchmark is the instrument of the measurement rather than its
+subject, and is built to isolate the effect: partitioning by complete simulation
+runs rather than by observation, standardization fitted on training data only,
+hyperparameter selection isolated from the test partition, five-seed repeated
+validation with Friedman and Nemenyi analysis, run-level bootstrap intervals,
+and a single frozen evaluation. The biased and the corrected figures are
+computed from the same frozen predictions, so they differ in the reference alone.
+All code, split manifests, frozen hyperparameters, predictions and metrics are
+publicly available at https://github.com/clarimar/tep-onset-benchmark. The
+Tennessee Eastman data are not redistributed by us; they are available from
+Harvard Dataverse (doi:10.7910/DVN/6C3JR1).
+
+We note for completeness that an earlier version of this work, framed as a
+benchmark comparison rather than as a measurement problem, was submitted
+elsewhere and declined without external review. The present manuscript states
+the contribution we believe the work actually makes.
+
+The manuscript is original, has not been published elsewhere and is not under
+consideration by another journal. All authors have approved the submission and
+declare no competing interests. Our use of AI-assisted tools in preparing the
+manuscript is declared in the paper, before the reference list.
+
+Sincerely,
+
+Clarimar Jose Coelho, on behalf of the authors
+clarimarc@gmail.com

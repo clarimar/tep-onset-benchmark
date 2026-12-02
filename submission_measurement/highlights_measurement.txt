@@ -1,0 +1,5 @@
+Reported accuracy inherits the error of the labels it is measured against
+TEP reference labels are wrong over 16.7% of every official test run
+The induced bias in accuracy is bounded in closed form by 0.1587
+Seven estimators measure 0.142-0.150: the bias is in the reference, not the model
+Rescoring one frozen model raises macro-F1 from 0.7200 to 0.8054
