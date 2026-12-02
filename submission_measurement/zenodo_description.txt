@@ -1,0 +1,25 @@
+Code, split manifests, frozen hyperparameters, predictions and metrics supporting the analysis of a systematic error in the reference labels of the Tennessee Eastman Process (TEP) benchmark.
+
+Each fault in the expanded TEP dataset is injected after a fixed warm-up interval, so observations preceding injection carry a fault label while describing nominal operation: 4.0% of each 500-sample development run and 16.7% of each 960-sample official test run. The reference therefore contains a deterministic offset of documented extent. This deposit contains the material needed to reproduce the resulting bias in reported performance, including the frozen gradient-boosting model and its predictions over the complete official test partition, so that the headline result - macro-F1 rising from 0.7200 to 0.8054 when the same predictions are rescored over the post-onset segment, with no refitting - can be verified without retraining anything.
+
+The supporting benchmark covers six classical classifiers (logistic regression, decision tree, random forest, histogram-based gradient boosting, linear SVM, XGBoost) under a leakage-controlled protocol: partitioning by complete simulation runs rather than by observation, standardization fitted on training data only, hyperparameter selection isolated from the test partition, five-seed repeated validation with Friedman and Nemenyi analysis, run-level bootstrap intervals, and a single frozen evaluation over 10,080,000 observations.
+
+Contents:
+
+tep-onset-benchmark-v1.0.1.tar.gz - source archive: pipeline package, analysis scripts, split manifests, metrics, frozen model, and the manuscript source.
+
+final_test_predictions.parquet - predictions of the frozen model over the complete official test partition, 10,080,000 observations.
+
+validation_predictions.parquet - predictions of the same model over the validation partition.
+
+Verifying the headline result without retraining. Extract the archive, place the two parquet files beside it, and run:
+
+python3 scripts/postonset_analysis.py final_test_predictions.parquet --cols faultNumber,simulationRun,sample,predicted_class --out onset_analysis
+
+The script rescores the same frozen predictions under both labeling protocols and reports macro-F1 of 0.7200 under the labels distributed with the dataset and 0.8054 over the post-onset segment. For the validation partition, add --onset 21: development runs are 500 samples long with the fault injected from sample 21, and using the test default of 161 there would be wrong. No model is fitted at any point, and the Tennessee Eastman data are not needed.
+
+Source repository: https://github.com/clarimar/tep-onset-benchmark
+
+The Tennessee Eastman data are not redistributed here. They are available from Harvard Dataverse, doi:10.7910/DVN/6C3JR1 (Rieth, Amsel, Tran and Cook, 2017), with SHA-256 hashes for the four source files recorded in data/metadata/tep_download_manifest.json.
+
+Licensing: code MIT; results and figures CC BY 4.0; the Tennessee Eastman data under the terms of their original authors.
