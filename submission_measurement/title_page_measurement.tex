@@ -1,0 +1,117 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{parskip}
+
+\pagestyle{empty}
+
+\newcommand{\h}[1]{\vspace{4pt}\noindent\textbf{\large #1}\par\vspace{2pt}}
+
+\begin{document}
+
+\begin{center}
+{\Large\textbf{A Systematic Error in the Reference Labels Bounds\\[2pt]
+Measured Performance on the Tennessee Eastman Benchmark}}
+\end{center}
+
+\vspace{10pt}
+
+\h{Authors}
+
+Alexandre Coelho\textsuperscript{a}, Rodrigo de Souza
+Ruzzi\textsuperscript{a}, Clarimar Jos\'e Coelho\textsuperscript{b,*}
+
+\vspace{6pt}
+
+\textsuperscript{a}\,Klug Automa\c{c}\~ao Solu\c{c}\~oes em Engenharia LTDA,
+Av.\ Dep.\ Jos\'e Alves dos Santos 2998, Jardim Petr\'opolis, 87083-250,
+Maring\'a, Paran\'a, Brazil
+
+\textsuperscript{b}\,Scientific Computing Laboratory, School of Polytechnic and
+Arts, Pontifical Catholic University of Goi\'as, 1\textsuperscript{a} Avenida
+458-590, Setor Leste Universit\'ario, 74605-020, Goi\^ania, Goi\'as, Brazil
+
+\h{Corresponding author}
+
+Clarimar Jos\'e Coelho\\
+Scientific Computing Laboratory, School of Polytechnic and Arts, Pontifical
+Catholic University of Goi\'as, 1\textsuperscript{a} Avenida 458-590, Setor
+Leste Universit\'ario, 74605-020, Goi\^ania, Goi\'as, Brazil\\
+E-mail: \href{mailto:clarimarc@gmail.com}{clarimarc@gmail.com}\\
+ORCID: 0000-0002-5163-2986
+
+\h{Acknowledgments}
+
+The authors acknowledge the students and researchers associated with the
+MEI0028 Modeling and Simulation activities and the Scientific Computing
+Laboratory at the Pontifical Catholic University of Goi\'as.
+
+Open access publication of this article is supported by the Coordena\c{c}\~ao de
+Aperfei\c{c}oamento de Pessoal de N\'ivel Superior (CAPES), Brazil, under the
+CAPES--Elsevier transformative agreement.
+
+\h{Funding}
+
+This research did not receive any specific grant from funding agencies in the
+public, commercial, or not-for-profit sectors. Article processing charges, if
+applicable, are covered by the CAPES--Elsevier transformative agreement and not
+by a research grant.
+
+\h{Declaration of competing interest}
+
+The authors declare that they have no known competing financial interests or
+personal relationships that could have appeared to influence the work reported
+in this paper.
+
+\h{Data and code availability}
+
+Withheld from the anonymized manuscript because the addresses identify the
+authors, and recorded here for the editorial office.
+
+All code, configuration files, run-level split manifests, frozen
+hyperparameters, five-seed validation outputs, final predictions, class-level
+metrics, confusion matrices, SHA-256 data hashes and the environment
+specification are available at
+\url{https://github.com/clarimar/tep-onset-benchmark} and archived on Zenodo
+under \texttt{10.5281/zenodo.22645013}, which identifies the exact version used
+here; the concept DOI \texttt{10.5281/zenodo.22645012} resolves to the most
+recent version. The deposit includes the frozen model's predictions over the
+complete official test partition, so the central result can be verified by
+rescoring them without refitting any model.
+
+The expanded Tennessee Eastman simulation data are not redistributed by the
+authors. They are available from Harvard Dataverse under
+\texttt{10.7910/DVN/6C3JR1}.
+
+These addresses will be stated in full in the accepted version.
+
+\h{Declaration of generative AI and AI-assisted technologies in the manuscript
+preparation process}
+
+During the preparation of this work the authors used Anthropic's Claude in
+order to draft and revise passages of the manuscript, to write the analysis
+scripts used for the post-onset rescoring, the run-level bootstrap and the
+learning curve, and to assist with the literature search. The study design, the
+experimental protocol, the frozen benchmark and all reported measurements
+derive from code executed by the authors on their own data; no quantitative
+result was produced or altered by the tool. After using this tool the authors
+reviewed and edited the content as needed, verified every reported figure
+against the deposited outputs, and take full responsibility for the content of
+the published article.
+
+\h{CRediT authorship contribution statement}
+
+\textbf{Alexandre Coelho:} Conceptualization, Investigation, Validation,
+Writing -- original draft, Writing -- review \& editing.
+\textbf{Rodrigo de Souza Ruzzi:} Investigation, Validation, Writing -- original
+draft, Writing -- review \& editing.
+\textbf{Clarimar Jos\'e Coelho:} Conceptualization, Methodology, Software,
+Formal analysis, Data curation, Writing -- original draft, Visualization,
+Supervision, Project administration.
+
+\end{document}
